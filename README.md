@@ -1,3 +1,4 @@
+HEAD
 # Library Management System (Hibernate + MySQL) with web frontend
 
 Your original Java/Hibernate code is unchanged (`com.entities`, `com.Exception`, `library.cfg.xml`).
@@ -13,10 +14,10 @@ Two things were added:
    `CREATE DATABASE librarymanagement;`
    Check username/password in `Library_Management_System/src/main/resources/library.cfg.xml`.
 2. In a terminal:
-   ```
+   
    cd Library_Management_System
    mvn compile exec:java
-   ```
+   
 3. Open http://localhost:8080
 
 (Use another port with `mvn compile exec:java -Dport=9090`.)
@@ -26,7 +27,7 @@ Two things were added:
 ```
 cd Library_Management_System
 mvn compile exec:java -Dexec.mainClass=com.entities.MainMethods
-```
+
 
 ## API
 
@@ -46,3 +47,7 @@ Errors come back as `{"error": "message"}`. Validation rules are the same as in 
 
 Opening `frontend/index.html` directly (no server running) switches to demo mode with sample data
 kept in the browser. The sidebar says which mode is active.
+
+# library_management_system_using_hibernate
+**Library Management System**: a console app to manage a library's books and students. Built with Java 17, Hibernate, MySQL and Maven. You can add and update students and books. You can also issue and return books, with available copies updated automatically. To run it, set up `library.cfg.xml` and start `MainMethods.java`.
+ed37d3ab3524957aeb65d2b5d1cb87474552c002
