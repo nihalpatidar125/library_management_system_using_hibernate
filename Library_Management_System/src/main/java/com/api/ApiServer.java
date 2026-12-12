@@ -49,7 +49,20 @@ public class ApiServer {
 
         System.out.println("Connecting to database through Hibernate...");
         Configuration cfg = new Configuration();
+
         cfg.configure(System.getProperty("hibernate.cfg", "library.cfg.xml"));
+
+
+        String dbUrl = System.getenv("DB_URL");
+        if (dbUrl != null) {
+            cfg.setProperty("hibernate.connection.url", dbUrl);
+            cfg.setProperty("hibernate.connection.username", System.getenv("DB_USER"));
+            cfg.setProperty("hibernate.connection.password", System.getenv("DB_PASSWORD"));
+        }
+
+
+
+
         SessionFactory factory = cfg.buildSessionFactory();
         service = new LibraryService(factory);
 
